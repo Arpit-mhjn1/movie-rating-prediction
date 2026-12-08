@@ -39,9 +39,14 @@ def download_and_extract_dataset(
         return data_dir
 
     print("Downloading MovieLens Latest Small dataset...")
-    urllib.request.urlretrieve(dataset_url, zip_path)
-    with zipfile.ZipFile(zip_path, "r") as zip_ref:
-        zip_ref.extractall(".")
+    extract_dir = os.path.dirname(os.path.abspath(data_dir))
+    os.makedirs(extract_dir, exist_ok=True)
+    target_zip = (
+        os.path.join(extract_dir, zip_path) if not os.path.isabs(zip_path) else zip_path
+    )
+    urllib.request.urlretrieve(dataset_url, target_zip)
+    with zipfile.ZipFile(target_zip, "r") as zip_ref:
+        zip_ref.extractall(extract_dir)
     print("Download and extraction complete!")
     return data_dir
 

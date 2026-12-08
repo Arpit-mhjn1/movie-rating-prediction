@@ -3,6 +3,5 @@ __pycache__/
 *$py.class
 .venv/
 venv/
-ml-latest-small/
 ml-latest-small.zip
 outputs/

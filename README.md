@@ -25,7 +25,7 @@ Accurately predicting user ratings enables personalized movie recommendations, r
 ---
 
 ## 📊 Dataset & Preprocessing
-The project automatically downloads and extracts the [MovieLens Latest Small Dataset](https://files.grouplens.org/datasets/movielens/ml-latest-small.zip) (`100,836` ratings across `9,742` movies).
+The repository includes the [MovieLens Latest Small Dataset](https://files.grouplens.org/datasets/movielens/ml-latest-small.zip) in [`ml-latest-small/`](./ml-latest-small) (`100,836` ratings across `9,742` movies; automatically downloaded if removed).
 
 ### Data Cleaning & Feature Engineering Pipeline:
 1. **Deduplication & Cleanup:** Removed duplicate `(userId, movieId)` pairs and dropped irrelevant `timestamp` columns.
@@ -70,6 +70,7 @@ Both models were evaluated on the unseen test set with predictions clipped to th
 ## 📂 Repository Structure
 ```text
 movie-rating-prediction/
+├── ml-latest-small/               # MovieLens Latest Small dataset CSVs & README
 ├── Data_Science_Project.ipynb     # Google Colab / Jupyter notebook
 ├── movie_rating_prediction.py     # Standalone Python script for CLI execution
 ├── requirements.txt               # Python dependencies
@@ -85,7 +86,7 @@ movie-rating-prediction/
    ```bash
    pip install -r requirements.txt
    ```
-2. Run the pipeline (automatically downloads the dataset and saves EDA plots to `outputs/`):
+2. Run the pipeline (uses `ml-latest-small/` and saves EDA plots to `outputs/`):
    ```bash
    python movie_rating_prediction.py
    ```
