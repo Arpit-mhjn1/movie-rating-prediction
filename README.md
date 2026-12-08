@@ -25,7 +25,7 @@ Accurately predicting user ratings enables personalized movie recommendations, r
 ---
 
 ## 📊 Dataset & Preprocessing
-The notebook automatically downloads and extracts the [MovieLens Latest Small Dataset](https://files.grouplens.org/datasets/movielens/ml-latest-small.zip) (`100,836` ratings across `9,742` movies).
+The project automatically downloads and extracts the [MovieLens Latest Small Dataset](https://files.grouplens.org/datasets/movielens/ml-latest-small.zip) (`100,836` ratings across `9,742` movies).
 
 ### Data Cleaning & Feature Engineering Pipeline:
 1. **Deduplication & Cleanup:** Removed duplicate `(userId, movieId)` pairs and dropped irrelevant `timestamp` columns.
@@ -38,7 +38,7 @@ The notebook automatically downloads and extracts the [MovieLens Latest Small Da
 ---
 
 ## 📈 Exploratory Data Analysis (EDA)
-The notebook includes four visual analyses using `Matplotlib` and `Seaborn`:
+The project includes four visual analyses using `Matplotlib` and `Seaborn`:
 1. **Distribution of User Ratings:** Highlights rating skewness concentrated between `3.0` and `4.0` stars.
 2. **Top 10 Most Frequently Rated Movies:** Identifies popularity bias among blockbuster titles.
 3. **User Activity Distribution:** Demonstrates the long-tail / power-law distribution of ratings per user.
@@ -62,13 +62,39 @@ Both models were evaluated on the unseen test set with predictions clipped to th
 
 ## 🛠️ Tech Stack
 * **Language:** Python 3
-* **Environment:** Google Colab / Jupyter Notebook
+* **Environment:** Google Colab / Jupyter Notebook / Python CLI
 * **Libraries:** `pandas`, `numpy`, `scikit-learn`, `matplotlib`, `seaborn`
 
 ---
 
+## 📂 Repository Structure
+```text
+movie-rating-prediction/
+├── Data_Science_Project.ipynb     # Google Colab / Jupyter notebook
+├── movie_rating_prediction.py     # Standalone Python script for CLI execution
+├── requirements.txt               # Python dependencies
+└── README.md                      # Project documentation
+```
+
+---
+
 ## 🚀 How to Run
-1. Open `Data Science Project.ipynb` in **Google Colab** or a local **Jupyter Notebook** environment.
+
+### Option 1: Run the Python Script
+1. Install the required dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+2. Run the pipeline (automatically downloads the dataset and saves EDA plots to `outputs/`):
+   ```bash
+   python movie_rating_prediction.py
+   ```
+   Pass `--show-plots` if you want to open interactive Matplotlib windows while running.
+
+### Option 2: Run the Notebook
+1. Open `Data_Science_Project.ipynb` in **Google Colab** or a local **Jupyter Notebook** environment.
 2. Ensure the required libraries are installed:
    ```bash
-   pip install pandas numpy scikit-learn matplotlib seaborn
+   pip install -r requirements.txt
+   ```
+3. Run all cells sequentially.
